@@ -1,0 +1,20 @@
+{
+  "name": "bodegacontrol",
+  "private": true,
+  "version": "0.1.0",
+  "description": "BodegaControl — Sistema comercial SaaS multiempresa para bodegas y minimarkets (Perú)",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:e2e": "playwright test --config e2e/playwright.config.ts",
+    "db:generate": "pnpm --filter @bodegacontrol/database generate",
+    "db:migrate": "pnpm --filter @bodegacontrol/database migrate",
+    "dev:web": "pnpm --filter @bodegacontrol/web dev",
+    "dev:api": "pnpm --filter @bodegacontrol/api dev"
+  }
+}
