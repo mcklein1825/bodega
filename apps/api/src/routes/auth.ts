@@ -1,3 +1,4 @@
+import { requireSecret } from '../lib/secrets';
 /**
  * Rutas de autenticación.
  * - POST /api/auth/signup  → crea negocio + administrador (contraseña fuerte + PIN)
@@ -56,7 +57,7 @@ async function issueSession(
   authKind: 'password' | 'pin',
   deviceId: string | null,
 ) {
-  const secret = c.env.JWT_SECRET ?? 'dev-secret-no-produccion';
+  const secret = requireSecret(c.env, 'JWT_SECRET');
   const sessionId = uuid();
   memoryDb.insert('user_sessions', {
     id: sessionId,
@@ -141,7 +142,7 @@ authRoutes.post('/signup', async (c) => {
     fullName: input.fullName,
     email: input.email.toLowerCase(),
     passwordHash: await hashPassword(input.password),
-    pinHash: await hashPin(input.pin, c.env.JWT_SECRET ?? 'dev-pepper'),
+    pinHash: await hashPin(input.pin, requireSecret(c.env, 'PIN_PEPPER')),
     role: 'admin',
     active: true,
     mustChangePin: false,
@@ -199,7 +200,7 @@ authRoutes.post('/pin', async (c) => {
     throw AppError.rateLimited('Cuenta bloqueada temporalmente por intentos fallidos');
   }
 
-  const ok = await verifyPin(input.pin, c.env.JWT_SECRET ?? 'dev-pepper', user.pinHash);
+  const ok = await verifyPin(input.pin, requireSecret(c.env, 'PIN_PEPPER'), user.pinHash);
   if (!ok) {
     const attempts = user.failedPinAttempts + 1;
     const lockedUntil =

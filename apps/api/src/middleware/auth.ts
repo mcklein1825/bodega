@@ -1,3 +1,4 @@
+import { requireSecret } from '../lib/secrets';
 /**
  * Middleware de autenticación. Resuelve AuthContext desde el Bearer token.
  * El businessId del payload se revalida contra la BD (el token puede ser viejo
@@ -18,7 +19,7 @@ export const requireAuth = createMiddleware<{ Bindings: Env; Variables: Variable
     const header = c.req.header('authorization') ?? '';
     const token = header.startsWith('Bearer ') ? header.slice(7) : '';
     if (!token) throw AppError.unauthorized();
-    const secret = c.env.JWT_SECRET ?? 'dev-secret-no-produccion';
+    const secret = requireSecret(c.env, 'JWT_SECRET');
     const payload = await verifyAccessToken(token, secret);
     if (!payload) throw AppError.unauthorized('Sesión expirada o inválida');
 

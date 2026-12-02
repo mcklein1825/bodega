@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bodegacontrol-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Producción por defecto. En local, crea apps/api/.dev.vars con API_ENV=local y DATABASE_URL.
+  // Secrets: wrangler secret put DATABASE_URL | JWT_SECRET | PIN_PEPPER
+  "vars": { "API_ENV": "production", "ALLOWED_ORIGINS": "http://localhost:5173" },
+  "observability": { "enabled": true }
+}
